@@ -23,8 +23,7 @@ if TYPE_CHECKING:
     from aiopygismeteo._endpoints.step6 import Step6
     from aiopygismeteo._endpoints.step24 import Step24
 else:
-    # Класс эндпоинта загружается при первом обращении к нему вместе с моделями
-    # его ответов.
+
     def __getattr__(name: str) -> Any:
         if name in {"Current", "Search", "Step3", "Step6", "Step24"}:
             module = importlib.import_module(f"aiopygismeteo._endpoints.{name.lower()}")
