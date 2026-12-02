@@ -48,6 +48,14 @@ def gismeteo(gismeteo_token: str, http_session: ClientSession) -> aiopygismeteo.
     return aiopygismeteo.Gismeteo(token=gismeteo_token, session=http_session)
 
 
+@pytest.fixture(scope="session", autouse=True)
+def _import_models() -> None:
+    # Модели загружаются при первом обращении, а фикстуры ниже ищут их среди
+    # подклассов BaseModel.
+    for name in aiopygismeteo.models.__all__:
+        getattr(aiopygismeteo.models, name)
+
+
 def _get_models(
     cls: type[pydantic.BaseModel] = pydantic.BaseModel, /
 ) -> Iterator[type[pydantic.BaseModel]]:

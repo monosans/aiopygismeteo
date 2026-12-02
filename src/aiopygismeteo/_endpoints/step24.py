@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from pygismeteo_base import models, responses, types
-from pygismeteo_base.endpoints.step24 import Step24Base
+from pygismeteo_base import models, types
+from pygismeteo_base.endpoints.step24 import Step24Base, response
 
 from aiopygismeteo._http import AiohttpClient
 
@@ -51,6 +51,6 @@ class Step24(Step24Base[AiohttpClient]):
         return await self._get_result(url, params=params)
 
     async def _get_result(self, url: str, /, *, params: types.Params) -> models.step24.Model:
-        return responses.step24.validate_json(await self._session.get_response(url, params=params))[
+        return response.validate_json(await self._session.get_response(url, params=params))[
             "response"
         ]
