@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from pygismeteo_base import models, responses, types
-from pygismeteo_base.endpoints.current import CurrentBase
+from pygismeteo_base import models, types
+from pygismeteo_base.endpoints.current import CurrentBase, response
 
 from aiopygismeteo._http import AiohttpClient
 
@@ -47,6 +47,6 @@ class Current(CurrentBase[AiohttpClient]):
         return await self._get_result(url, params=params)
 
     async def _get_result(self, url: str, /, *, params: types.Params) -> models.current.Model:
-        return responses.current.validate_json(
-            await self._session.get_response(url, params=params)
-        )["response"]
+        return response.validate_json(await self._session.get_response(url, params=params))[
+            "response"
+        ]
