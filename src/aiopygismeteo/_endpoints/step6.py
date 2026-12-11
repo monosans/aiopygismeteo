@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from pygismeteo_base import models, responses, types
-from pygismeteo_base.endpoints.step6 import Step6Base
+from pygismeteo_base import models, types
+from pygismeteo_base.endpoints.step6 import Step6Base, response
 
 from aiopygismeteo._http import AiohttpClient
 
@@ -49,6 +49,6 @@ class Step6(Step6Base[AiohttpClient]):
         return await self._get_result(url, params=params)
 
     async def _get_result(self, url: str, /, *, params: types.Params) -> models.step6.Model:
-        return responses.step6.validate_json(await self._session.get_response(url, params=params))[
+        return response.validate_json(await self._session.get_response(url, params=params))[
             "response"
         ]
