@@ -1405,7 +1405,7 @@ wheels = [
 [[package]]
 name = "pygismeteo-base"
 version = "6.0.10"
-source = { git = "https://github.com/monosans/pygismeteo-base?branch=main#35f776d0e247f270426a59a57b0ad99de35b28a1" }
+source = { git = "https://github.com/monosans/pygismeteo-base?branch=main#14bdc66ef48f36e7feb9f623fab9854501c1aa33" }
 dependencies = [
     { name = "pydantic" },
     { name = "typing-extensions" },
