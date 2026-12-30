@@ -6,6 +6,9 @@ Pull request вливается через squash, поэтому заголов
 
 uvx prek run --all-files
 uv run pytest
+
+CodeRabbit проверит pull request через несколько минут после открытия. Исправьте
+каждое его замечание или ответьте на него: как это сделать, написано в AGENTS.md.
 -->
 
 ## Описание
